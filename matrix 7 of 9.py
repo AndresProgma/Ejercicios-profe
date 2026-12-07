@@ -101,7 +101,7 @@ class Matrix:
         filas_matriz=len(matriz)
         columnas_matriz=len(matriz[0])
 
-        C=[[0 for _ in range(filas_matriz)] for _ in range(columnas_matriz)]
+        C=[[0 for _ in range(columnas_matriz)] for _ in range(filas_matriz)]
 
         for i in range(filas_matriz):
 
@@ -130,7 +130,18 @@ class Matrix:
         """
         
 
-    def transpuesta(self, matriz):
+    def transpuesta(matriz):
+        filas_matriz=len(matriz)
+        columnas_matriz=len(matriz[0])
+        
+        C=[[0 for _ in range(filas_matriz)] for _ in range(columnas_matriz)]
+
+        for i in range(columnas_matriz):
+
+            for j in range(filas_matriz):
+                C[i][j]=matriz[j][i]
+
+        print(C)
         """
         Calcula la transpuesta de una matriz (intercambia filas por columnas).
 
@@ -145,7 +156,18 @@ class Matrix:
         """
         
 
-    def es_cuadrada(self, matriz):
+    def es_cuadrada(matriz):
+        filas_matriz=len(matriz)
+        columnas_matriz=len(matriz[0])
+        if filas_matriz == columnas_matriz:
+            return True
+        else:
+            return False
+
+
+        
+
+        
         """
         Verifica si una matriz es cuadrada (mismo número de filas y columnas).
 
@@ -161,7 +183,28 @@ class Matrix:
         """
         
 
-    def es_simetrica(self, matriz):
+    def es_simetrica(matriz):
+        filas_matriz=len(matriz)
+        columnas_matriz=len(matriz[0])
+        
+        for i in range(filas_matriz):
+            
+
+            for j in range(i+1,columnas_matriz):
+
+                a=matriz[i][j]
+                b=matriz[j][i]
+
+                print(a)
+                print(b)
+
+                if a==b and b==a:
+                    print("iguales")
+                else:
+                    return False
+
+        return True
+        
         """
         Verifica si una matriz es simétrica (igual a su transpuesta).
         Solo aplica a matrices cuadradas.
@@ -173,12 +216,24 @@ class Matrix:
             bool: True si la matriz es simétrica, False en caso contrario
 
         Ejemplo:
-            es_simetrica([[1, 2, 3], [2, 5, 6], [3, 6, 9]]) -> True
+            es_simetrica
+            ([[1, 2, 3], 
+              [2, 5, 6], 
+              [3, 6, 9]]) -> True
             es_simetrica([[1, 2], [3, 4]]) -> False
         """
         
 
-    def traza(self, matriz):
+    def traza(matriz):
+        filas_matriz=len(matriz)
+        columnas_matriz=len(matriz[0])
+        suma=0
+        for i in range(filas_matriz):
+            
+            suma=suma+matriz[i][i]
+            
+        print(suma)
+                
         """
         Calcula la traza de una matriz cuadrada (suma de los elementos de la diagonal principal).
 
@@ -197,7 +252,32 @@ class Matrix:
         """
         
 
-    def determinante_2x2(self, matriz):
+    def determinante_2x2(matriz):
+        filas_matriz=len(matriz)
+        columnas_matriz=len(matriz[0])
+        
+        multi=1
+        for i in range(filas_matriz):
+            multi=multi*matriz[i][i]
+            
+        
+        
+        multi2=1
+        k=0
+        for j in range(columnas_matriz-1,-1,-1):
+            
+            multi2=multi2*matriz[k][j]
+            k=k+1
+            
+        
+       
+        determinante=multi-multi2
+
+        print(determinante)
+
+        #esta solucion se puede hacer solo con los indices 
+
+
         """
         Calcula el determinante de una matriz 2x2.
         det([[a, b], [c, d]]) = a*d - b*c
@@ -217,7 +297,15 @@ class Matrix:
         """
         
 
-    def determinante_3x3(self, matriz):
+    def determinante_3x3(matriz):
+        
+        determinante_a=matriz[0][0]*((matriz[1][1]*matriz[2][2])-((matriz[2][1]*matriz[1][2])))
+        determinante_b=(-matriz[0][1])*((matriz[1][0]*matriz[2][2])-((matriz[2][0]*matriz[1][2])))
+        determinante_c=matriz[0][2]*((matriz[1][0]*matriz[2][1])-((matriz[2][0]*matriz[1][1])))
+        
+
+        suma=determinante_a+determinante_b+determinante_c
+        print(suma)
         """
         Calcula el determinante de una matriz 3x3 usando la regla de Sarrus.
 
@@ -236,7 +324,16 @@ class Matrix:
         """
         
 
-    def identidad(self, n):
+    def identidad(n):
+        
+        C=[[ 0 for _ in range(n) ]for _ in range(n)]
+     
+
+        for j in range(n):
+            C[j][j]=1
+
+        print(C)
+
         """
         Genera una matriz identidad de tamaño n x n.
         La diagonal principal tiene 1s y el resto 0s.
@@ -253,7 +350,18 @@ class Matrix:
         """
         
 
-    def diagonal(self, matriz):
+    def diagonal(matriz):
+        columnas_matriz=len(matriz[0])
+        C=[0 for _ in range(columnas_matriz)]
+
+        for i in range(columnas_matriz):
+            C[i]=matriz[i][i]
+
+        print(C)
+
+
+
+
         """
         Extrae los elementos de la diagonal principal de una matriz cuadrada.
 
@@ -272,7 +380,25 @@ class Matrix:
         """
         
 
-    def es_diagonal(self, matriz):
+    def es_diagonal(matriz):
+        filas_matriz=len(matriz)
+        columnas_matriz=len(matriz[0])
+        c=0
+        for i in range(filas_matriz):
+                    
+        
+            for j in range(i+1,columnas_matriz):
+        
+                a=matriz[i][j]
+                b=matriz[j][i]
+        
+                
+        
+                if (a!=0 or b!=0):
+                    return False
+
+        return True
+                
         """
         Verifica si una matriz cuadrada es diagonal
         (todos los elementos fuera de la diagonal principal son cero).
@@ -289,7 +415,19 @@ class Matrix:
         """
         
 
-    def rotar_90(self, matriz):
+    def rotar_90(matriz):
+        filas_matriz=len(matriz)
+        columnas_matriz=len(matriz[0])
+
+        C=[[0 for _ in range(columnas_matriz)]for _ in range(columnas_matriz)]
+        
+        for i in range(filas_matriz):
+            k=columnas_matriz-1
+            for j in range(columnas_matriz):
+                C[i][j]=matriz[k][i]
+                k=k-1
+        print(C)
+
         """
         Rota una matriz 90 grados en sentido horario.
 
@@ -305,7 +443,30 @@ class Matrix:
         """
         
 
-    def buscar_en_matriz(self, matriz, valor):
+    def buscar_en_matriz(matriz, valor):
+        filas_matriz=len(matriz)
+        columnas_matriz=len(matriz[0])
+        lista_total=[]
+
+
+
+        for i in range(filas_matriz):
+            lista=[]
+            for j in range(columnas_matriz):
+                buscado=matriz[i][j]
+                if valor ==buscado:
+                    lista.append(i)
+                    lista.append(j)
+            lista_total.append(lista)
+
+        print(lista_total)
+            
+
+
+                    
+
+
+
         """
         Busca un valor en la matriz y retorna todas las posiciones donde se encuentra.
 
@@ -321,4 +482,17 @@ class Matrix:
             buscar_en_matriz([[1, 2, 3], [4, 2, 6], [7, 8, 2]], 2) -> [(0, 1), (1, 1), (2, 2)]
             buscar_en_matriz([[1, 2], [3, 4]], 9) -> []
         """
-    multiplicar_escalar([[1, 2], [3, 4]], 3)
+    
+    """diagonal([[3, 8,3,3], 
+              [4, 6,3,6],
+              [1,2,3,4],
+              [5,6,7,8]])"""
+    #identidad(3)
+    #rotar_90([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+
+
+    buscar_en_matriz([[1, 2, 3], [4, 2, 6], [7, 8, 2]], 2)
+    """es_simetrica
+                ([[1, 2, 3], 
+                  [2, 5, 6], 
+                  [3, 6, 9]]) -> True"""
